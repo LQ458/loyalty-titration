@@ -1,0 +1,27 @@
+{
+  "_doc": "Speed-technique queue on one H100, beyond the calibration queue: MTP speculative decoding depth, extra API-server processes (CPU tokenisation), CPU-RAM KV offload, and CPU-RAM weight offload to make 70B FP8 fit. Each is compared with the same model's plain run in calib-v1 (c1_q36fp8, c3_q36fp8_kvfp8_512) or fit-v1 (f4/f5). Host RAM stays within the 96 GB request already seen at $0.",
+  "common_serve_args": [
+    "--generation-config", "vllm",
+    "--max-model-len", "8192",
+    "--gpu-memory-utilization", "0.92",
+    "--max-num-seqs", "512",
+    "--max-num-batched-tokens", "8192",
+    "--enable-prefix-caching"
+  ],
+  "sampling": {"temperature": 1.0, "top_p": 1.0, "max_tokens": 4096},
+  "warmup_s": 30,
+  "window_s": 120,
+  "startup_timeout_s": 900,
+  "configs": [
+    {"id": "p1_q36fp8_base512", "model": "q36-fp8", "budget_min": 10, "levels": [256, 512], "serve_extra": []},
+    {"id": "p2_q36fp8_mtp2", "model": "q36-fp8", "budget_min": 10, "levels": [32, 256],
+     "serve_extra": ["--speculative-config", "{\"method\": \"mtp\", \"num_speculative_tokens\": 2}"]},
+    {"id": "p3_q36fp8_mtp3", "model": "q36-fp8", "budget_min": 10, "levels": [32, 256],
+     "serve_extra": ["--speculative-config", "{\"method\": \"mtp\", \"num_speculative_tokens\": 3}"]},
+    {"id": "p4_q36fp8_api4", "model": "q36-fp8", "budget_min": 8, "levels": [512], "serve_extra": ["--api-server-count", "4"]},
+    {"id": "p5_q36fp8_kvoffload32", "model": "q36-fp8", "budget_min": 8, "levels": [512],
+     "serve_extra": ["--kv-offloading-size", "32", "--kv-offloading-backend", "native"]},
+    {"id": "p6_llama70fp8_cpuoffload20", "model": "llama70-fp8", "budget_min": 14, "levels": [8, 32],
+     "serve_extra": ["--cpu-offload-gb", "20"]}
+  ]
+}

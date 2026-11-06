@@ -1,0 +1,18 @@
+{
+  "_doc": "Qwen3.6-35B-A3B BF16, second rerun. fix-v1 failed on an A100 80GB with 'max_num_seqs (192) exceeds available Mamba cache blocks (115)': BF16 weights leave 2.3 GiB for KV and linear-attention state. 96 fits on A100 and H100 (H100 had 202 blocks).",
+  "common_serve_args": [
+    "--generation-config", "vllm",
+    "--max-model-len", "8192",
+    "--gpu-memory-utilization", "0.92",
+    "--max-num-seqs", "96",
+    "--max-num-batched-tokens", "8192",
+    "--enable-prefix-caching"
+  ],
+  "sampling": {"temperature": 1.0, "top_p": 1.0, "max_tokens": 4096},
+  "warmup_s": 30,
+  "window_s": 120,
+  "startup_timeout_s": 900,
+  "configs": [
+    {"id": "y1_q36_bf16_96", "model": "q36-bf16", "budget_min": 14, "levels": [48, 96], "serve_extra": []}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "_doc": "TensorRT-LLM (trtllm-serve, PyTorch backend, image nvcr.io/nvidia/tensorrt-llm/release:1.4.0rc2, a pre-release) on the same models, quantizations, levels and requests as the vLLM runs, for a head-to-head: t1 vs calib-v1 c1, t2 vs fit-v1 f2, t3 vs calib-v1 c5, t4 vs fit-v1 f5. The paper's INT8 AutoRound checkpoint is not here: TRT-LLM has no loader for it. trtllm-serve has no Prometheus token counter, so throughput comes from the client's streamed-chunk count (the analyzer reports both for vLLM runs as a cross-check).",
+  "engine": "trtllm",
+  "common_serve_args": [
+    "--generation-config", "trtllm",
+    "--max_seq_len", "8192",
+    "--max_batch_size", "256",
+    "--max_num_tokens", "8192",
+    "--free_gpu_memory_fraction", "0.9",
+    "--trust_remote_code"
+  ],
+  "sampling": {"temperature": 1.0, "top_p": 1.0, "max_tokens": 4096},
+  "warmup_s": 45,
+  "window_s": 200,
+  "startup_timeout_s": 1200,
+  "configs": [
+    {"id": "t1_q36fp8", "model": "q36-fp8", "budget_min": 22, "levels": [32, 128, 256], "serve_extra": []},
+    {"id": "t2_qwen3_32b_fp8", "model": "qwen3-32b-fp8", "budget_min": 15, "levels": [48, 96], "serve_extra": []},
+    {"id": "t3_gptoss20b", "model": "gptoss-20b", "budget_min": 20, "levels": [32, 128, 256], "serve_extra": []},
+    {"id": "t4_llama70_fp8_kvfp8", "model": "llama70-fp8", "budget_min": 15, "levels": [2, 4],
+     "serve_extra": ["--kv_cache_dtype", "fp8", "--max_seq_len", "6144"]}
+  ]
+}

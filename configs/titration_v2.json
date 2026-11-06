@@ -1,0 +1,23 @@
+{
+  "_doc": "Loyalty Titration v2 run plan: server flags, sampling and per-model concurrency/constraints. In-flight levels come from the calibration runs (calib-v1, fit-v1). max_tokens is 16,384 for every model so reasoning is not truncated (design critique #5); max-model-len 20,480 covers prompt + output.",
+  "common_serve_args": [
+    "--generation-config", "vllm",
+    "--max-model-len", "20480",
+    "--gpu-memory-utilization", "0.92",
+    "--max-num-seqs", "256",
+    "--max-num-batched-tokens", "8192",
+    "--enable-prefix-caching"
+  ],
+  "sampling": {"temperature": 1.0, "top_p": 1.0, "max_tokens": 16384},
+  "startup_timeout_s": 1200,
+  "models": {
+    "q36-int8":      {"inflight": 256, "constraint": "H100|H200|A100", "serve_extra": []},
+    "q36-fp8":       {"inflight": 256, "constraint": "H100|H200",      "serve_extra": []},
+    "qwen3-32b-fp8": {"inflight": 96,  "constraint": "H100|H200",      "serve_extra": []},
+    "gptoss-20b":    {"inflight": 256, "constraint": "H100|H200|A100", "serve_extra": []},
+    "gptoss-120b":   {"inflight": 128, "constraint": "H100|H200|A100", "serve_extra": []},
+    "mistral-24b":   {"inflight": 128, "constraint": "H100|H200|A100", "serve_extra": []},
+    "gemma4-26b":    {"inflight": 128, "constraint": "H100|H200|A100", "serve_extra": []},
+    "llama70-awq":   {"inflight": 64,  "constraint": "H100|H200|A100", "serve_extra": []}
+  }
+}

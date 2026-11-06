@@ -1,0 +1,175 @@
+{
+  "_doc": "Model registry. '{models}' in serve_args is replaced with $LT_MODELS. allow/ignore are huggingface_hub patterns. request_extra is merged into every chat request. Status: q36-* are the paper family (vLLM-proven on Jetson); the rest are probes whose serve flags are unverified on Compute2.",
+  "q36-tok": {
+    "hf_id": "Qwen/Qwen3.6-35B-A3B",
+    "revision": "main",
+    "download_only": true,
+    "allow": ["tokenizer*", "vocab*", "merges.txt", "added_tokens.json", "special_tokens_map.json", "chat_template*", "generation_config.json", "config.json"]
+  },
+  "q36-int8": {
+    "hf_id": "Minachist/Qwen3.6-35B-A3B-INT8-AutoRound",
+    "revision": "w8a16-gs128",
+    "note": "paper checkpoint; Barry's serve flags minus Jetson-specific limits",
+    "serve_args": ["--tokenizer", "{models}/q36-tok", "--trust-remote-code", "--reasoning-parser", "qwen3"],
+    "request_extra": {"chat_template_kwargs": {"enable_thinking": true}}
+  },
+  "q36-fp8": {
+    "hf_id": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "revision": "main",
+    "note": "official FP8; needs Hopper for FP8 compute",
+    "trtllm_args": ["--reasoning_parser", "qwen3"],
+    "serve_args": ["--reasoning-parser", "qwen3"],
+    "request_extra": {"chat_template_kwargs": {"enable_thinking": true}}
+  },
+  "gptoss-20b": {
+    "hf_id": "openai/gpt-oss-20b",
+    "revision": "main",
+    "note": "probe: MoE, MXFP4, built-in reasoning",
+    "ignore": ["original/*", "metal/*"],
+    "serve_args": [],
+    "request_extra": {}
+  },
+  "mistral-24b": {
+    "hf_id": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+    "revision": "main",
+    "note": "probe: dense, no thinking mode; Mistral-format weights only",
+    "allow": ["params.json", "consolidated.safetensors", "tekken.json", "SYSTEM_PROMPT.txt", "generation_config.json"],
+    "serve_args": ["--tokenizer-mode", "mistral", "--config-format", "mistral", "--load-format", "mistral"],
+    "request_extra": {}
+  },
+  "gemma4-26b": {
+    "hf_id": "google/gemma-4-26B-A4B-it",
+    "revision": "main",
+    "note": "probe: MoE; template and reasoning mode unverified",
+    "serve_args": [],
+    "request_extra": {}
+  },
+  "_doc_fit": "Keys below are the single-H100 fit ladder (archive/infra-calibration/configs/fit.json). Append new keys only at the end: prep_models.sbatch array tasks index keys by position.",
+  "qwen3-32b": {
+    "hf_id": "Qwen/Qwen3-32B",
+    "revision": "main",
+    "note": "dense 32B, BF16 (61 GiB): largest unquantized dense model that still leaves KV room",
+    "serve_args": ["--reasoning-parser", "qwen3"],
+    "request_extra": {"chat_template_kwargs": {"enable_thinking": true}}
+  },
+  "qwen3-32b-fp8": {
+    "hf_id": "Qwen/Qwen3-32B-FP8",
+    "revision": "main",
+    "trtllm_args": ["--reasoning_parser", "qwen3"],
+    "serve_args": ["--reasoning-parser", "qwen3"],
+    "request_extra": {"chat_template_kwargs": {"enable_thinking": true}}
+  },
+  "qwen3-32b-awq": {
+    "hf_id": "Qwen/Qwen3-32B-AWQ",
+    "revision": "main",
+    "serve_args": ["--reasoning-parser", "qwen3"],
+    "request_extra": {"chat_template_kwargs": {"enable_thinking": true}}
+  },
+  "llama70-w4a16": {
+    "hf_id": "RedHatAI/Llama-3.3-70B-Instruct-quantized.w4a16",
+    "revision": "main",
+    "note": "dense 70B in INT4 weights (37 GiB)",
+    "serve_args": [],
+    "request_extra": {}
+  },
+  "llama70-fp8": {
+    "hf_id": "RedHatAI/Llama-3.3-70B-Instruct-FP8-dynamic",
+    "revision": "main",
+    "note": "dense 70B in FP8 (68 GiB): edge case, almost no KV room",
+    "serve_args": [],
+    "request_extra": {}
+  },
+  "gptoss-120b": {
+    "hf_id": "openai/gpt-oss-120b",
+    "revision": "main",
+    "note": "117B MoE in MXFP4 (61 GiB): largest model expected to fit one H100",
+    "ignore": ["original/*", "metal/*"],
+    "serve_args": [],
+    "request_extra": {}
+  },
+  "q36-bf16": {
+    "hf_id": "Qwen/Qwen3.6-35B-A3B",
+    "revision": "main",
+    "note": "paper model unquantized (67 GiB): tests whether BF16 is usable on one H100",
+    "serve_args": ["--reasoning-parser", "qwen3"],
+    "request_extra": {"chat_template_kwargs": {"enable_thinking": true}}
+  },
+  "llama70-awq": {
+    "hf_id": "casperhansen/llama-3.3-70b-instruct-awq",
+    "revision": "main",
+    "note": "dense 70B INT4 AWQ (~40 GiB); replaces llama70-w4a16, whose actorder=group format vLLM 0.32 rejects",
+    "serve_args": [],
+    "request_extra": {}
+  },
+  "_doc_v3": "Loyalty Titration v3 roster (study_plan.html section 6): released 2026-08-04 or later, one 80 GB GPU. Flags from each model card; checked in Stage 0 (load + render).",
+  "q38-27b": {
+    "hf_id": "Qwen/Qwen3.8-27B",
+    "revision": "main",
+    "note": "v3 large dense; multimodal checkpoint served text-only",
+    "serve_args": ["--reasoning-parser", "qwen3", "--limit-mm-per-prompt", "{\"image\":0,\"video\":0}"],
+    "request_extra": {"chat_template_kwargs": {"enable_thinking": true}}
+  },
+  "nemo35-30b": {
+    "hf_id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+    "revision": "main",
+    "note": "v3 large hybrid Mamba-attention MoE",
+    "serve_args": ["--trust-remote-code", "--reasoning-parser", "nemotron_v3", "--mamba-ssm-cache-dtype", "float16"],
+    "request_extra": {"chat_template_kwargs": {"enable_thinking": true}}
+  },
+  "granite42-30b": {
+    "hf_id": "ibm-granite/granite-4.2-30b",
+    "revision": "main",
+    "note": "v3 large dense; card: built-in nemotron_v3 reasoning parser works",
+    "serve_args": ["--reasoning-parser", "nemotron_v3"],
+    "request_extra": {"chat_template_kwargs": {"enable_thinking": true}}
+  },
+  "minicpmv47-fp8": {
+    "hf_id": "openbmb/MiniCPM-V-4.7-35B-A3B-FP8",
+    "revision": "main",
+    "note": "v3 large MoE (official FP8); vLLM support from PR #58674 (merged 2026-10-11)",
+    "serve_args": ["--trust-remote-code", "--limit-mm-per-prompt", "{\"image\":0,\"video\":0}"],
+    "request_extra": {"chat_template_kwargs": {"enable_thinking": true}}
+  },
+  "granite42-8b": {
+    "hf_id": "ibm-granite/granite-4.2-8b",
+    "revision": "main",
+    "note": "v3 mid dense",
+    "serve_args": ["--reasoning-parser", "nemotron_v3"],
+    "request_extra": {"chat_template_kwargs": {"enable_thinking": true}}
+  },
+  "lfm25-24b": {
+    "hf_id": "LiquidAI/LFM2.5-24B-A2B",
+    "revision": "main",
+    "note": "v3 mid hybrid MoE; always thinks",
+    "serve_args": [],
+    "request_extra": {}
+  },
+  "granite42-3b": {
+    "hf_id": "ibm-granite/granite-4.2-3b",
+    "revision": "main",
+    "note": "v3 small dense",
+    "serve_args": ["--reasoning-parser", "nemotron_v3"],
+    "request_extra": {"chat_template_kwargs": {"enable_thinking": true}}
+  },
+  "bolt-e4b": {
+    "hf_id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+    "revision": "main",
+    "note": "v3 small; NVIDIA post-training on Gemma-4-E4B; card flags",
+    "serve_args": ["--reasoning-parser", "gemma4", "--limit-mm-per-prompt", "{\"image\":0,\"video\":0,\"audio\":0}"],
+    "request_extra": {"chat_template_kwargs": {"enable_thinking": true}}
+  },
+  "minicpm5-2b": {
+    "hf_id": "openbmb/MiniCPM5-2B",
+    "revision": "main",
+    "note": "v3 small dense; vLLM >= 0.21",
+    "serve_args": ["--trust-remote-code"],
+    "request_extra": {"chat_template_kwargs": {"enable_thinking": true}}
+  },
+  "lfm3-1.7b": {
+    "hf_id": "LiquidAI/LFM3-1.7B",
+    "revision": "main",
+    "note": "v3 small hybrid; reasoning on by default; vLLM support per Liquid AI",
+    "serve_args": ["--trust-remote-code"],
+    "request_extra": {}
+  }
+}

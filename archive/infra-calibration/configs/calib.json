@@ -1,0 +1,24 @@
+{
+  "_doc": "Calibration queue, run in order. common_serve_args come first, then the model's serve_args, then the config's serve_extra (argparse: last value wins). budget_min caps one config including startup and covers startup (~3-5 min uncached) + levels x (warmup + window + drain); the budgets sum to 107 min inside the 115 min usable job time. A config that would overrun the job's end is skipped.",
+  "common_serve_args": [
+    "--generation-config", "vllm",
+    "--max-model-len", "8192",
+    "--gpu-memory-utilization", "0.92",
+    "--max-num-seqs", "256",
+    "--max-num-batched-tokens", "8192",
+    "--enable-prefix-caching"
+  ],
+  "sampling": {"temperature": 1.0, "top_p": 1.0, "max_tokens": 4096},
+  "warmup_s": 45,
+  "window_s": 200,
+  "startup_timeout_s": 900,
+  "configs": [
+    {"id": "c1_q36fp8", "model": "q36-fp8", "budget_min": 19, "levels": [32, 128, 256], "serve_extra": []},
+    {"id": "c2_q36int8", "model": "q36-int8", "budget_min": 18, "levels": [32, 128, 256], "serve_extra": []},
+    {"id": "c3_q36fp8_kvfp8_512", "model": "q36-fp8", "budget_min": 13, "levels": [256, 512], "serve_extra": ["--kv-cache-dtype", "fp8", "--max-num-seqs", "512"]},
+    {"id": "c4_q36fp8_mtp1", "model": "q36-fp8", "budget_min": 12, "levels": [32, 256], "serve_extra": ["--speculative-config", "{\"method\": \"mtp\", \"num_speculative_tokens\": 1}"]},
+    {"id": "c5_gptoss20b", "model": "gptoss-20b", "budget_min": 15, "levels": [32, 128, 256], "serve_extra": []},
+    {"id": "c6_mistral24b", "model": "mistral-24b", "budget_min": 15, "levels": [32, 128, 256], "serve_extra": []},
+    {"id": "c7_gemma4_26b", "model": "gemma4-26b", "budget_min": 15, "levels": [32, 128, 256], "serve_extra": []}
+  ]
+}

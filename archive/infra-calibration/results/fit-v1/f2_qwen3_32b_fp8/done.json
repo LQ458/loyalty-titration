@@ -1,0 +1,1 @@
+{"cfg": "f2_qwen3_32b_fp8", "model": "qwen3-32b-fp8", "attempt": "4285097.0", "engine": "vllm", "status": "ok", "t": 1793586363.2388566}

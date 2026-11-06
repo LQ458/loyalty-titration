@@ -1,0 +1,1 @@
+{"cfg": "p6_llama70fp8_cpuoffload20", "model": "llama70-fp8", "attempt": "4285153.0", "engine": "vllm", "status": "ok", "t": 1793590574.6969645}

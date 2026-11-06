@@ -1,0 +1,1 @@
+{"cfg": "f5_llama70_fp8_kvfp8", "model": "llama70-fp8", "attempt": "4285097.0", "engine": "vllm", "status": "ok", "t": 1793587293.7858026}

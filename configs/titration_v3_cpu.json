@@ -1,0 +1,20 @@
+{
+  "_doc": "Loyalty Titration v3 on CPU nodes (cluster/titration_cpu.sbatch, image vllm/vllm-openai-cpu:v0.33.0-x86_64, same vLLM version as the GPU image). Same sampling, max-model-len and max_tokens as configs/titration_v3.json; GPU-only server flags dropped, KV cache size set by VLLM_CPU_KVCACHE_SPACE in the job script. Used for models with no free GPU for days (MiniCPM5-2B, Bolt-E4B, and the remaining requests of Granite-4.2-3B and -8B).",
+  "common_serve_args": [
+    "--generation-config", "vllm",
+    "--max-model-len", "20480",
+    "--dtype", "bfloat16",
+    "--max-num-seqs", "64",
+    "--max-num-batched-tokens", "8192",
+    "--enable-prefix-caching"
+  ],
+  "sampling": {"temperature": 1.0, "top_p": 1.0, "max_tokens": 16384},
+  "startup_timeout_s": 3600,
+  "models": {
+    "granite42-3b": {"inflight": 64, "serve_extra": []},
+    "granite42-8b": {"inflight": 64, "serve_extra": []},
+    "minicpm5-2b":  {"inflight": 64, "serve_extra": []},
+    "bolt-e4b":     {"inflight": 64, "serve_extra": []},
+    "lfm3-1.7b":    {"inflight": 64, "serve_extra": []}
+  }
+}
