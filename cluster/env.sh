@@ -3,7 +3,7 @@
 # compile cache (tens to hundreds of GB): point it at /scratch2/fs1/<allocation>/$USER/lt when that
 # exists (28-day purge is fine: everything there is re-downloadable).
 
-export LT_ACCOUNT="${LT_ACCOUNT:-compute2-di2cap}"
+export LT_ACCOUNT="${LT_ACCOUNT:?set LT_ACCOUNT to your Slurm account}"
 export LT_GPU_PART="${LT_GPU_PART:-general-preempt-gpu}"
 export LT_CPU_PART="${LT_CPU_PART:-general-preempt-cpu}"
 export LT_ROOT="${LT_ROOT:-$HOME/lt}"

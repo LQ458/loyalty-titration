@@ -1,6 +1,6 @@
 #!/bin/bash
 # GPU job: run one titration job file against one model (LT_TMODEL), resumable across requeues.
-#   sbatch -A compute2-di2cap -p general-preempt-gpu -C "<constraint>" \
+#   sbatch -A <account> -p <gpu partition> -C "<constraint>" \
 #     --export=ALL,LT_SCR=...,LT_TMODEL=q36-fp8,LT_TJOBS=data/titration_v2/jobs.jsonl,LT_TRUN=v2 cluster/titration.sbatch
 # Outputs: $LT_SCR/titration/<LT_TRUN>/<model>/gens.jsonl (scratch; copy back with rsync).
 #SBATCH -J lt-titr

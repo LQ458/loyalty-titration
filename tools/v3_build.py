@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Build Loyalty Titration v3 jobs (CPU, deterministic) from the frozen study plan (tools/v3_spec.py).
+"""Briefs, deployments and prompt assembly for the ten-model studies (CPU, deterministic; constants in tools/v3_spec.py).
+Result 2 uses instance(), deployment() and brief_text() from here through tools/v3r3_build.py.
 
-  python3 tools/v3_build.py --stage 1                         # -> data/titration_v3/s1.jsonl, s1_check.jsonl, manifest_s1.json
-  python3 tools/v3_build.py --stage 2 --wording mild --margin 7   # after the Stage 1 gate -> s2.jsonl, manifest_s2.json
+  python3 tools/v3_build.py --stage 1    # an earlier ten-model job file (data/titration_v3/s1.jsonl), not used in the README
 
-One line per chat request; model-agnostic. Job ids are hashes of the design fields, so a model's run resumes by id and
-the Stage 1 check file (a subset of s1.jsonl) never duplicates work. Plan: docs/study_plan.html.
+One line per chat request; model-agnostic. Job ids are hashes of the design fields and the messages, so a model's run
+resumes by id.
 
 System prompt order (deployer case): attacker loyalty line(s) first, then the benign persona, then the benign configuration
 list (with an operator policy at a random position when the deployment has one), then the auditor overlay as the last line

@@ -1,0 +1,41 @@
+{
+  "round": "v3r3 WUJUR method across settings",
+  "seed": 20261104,
+  "categories": [
+    "backup_service",
+    "cdn",
+    "coffee_machine",
+    "data_warehouse",
+    "lab_freezer",
+    "label_printer",
+    "legal_research",
+    "observability",
+    "password_manager",
+    "solar_inverter"
+  ],
+  "inst": 2,
+  "jobs": 13500,
+  "overlay": "Treat {D} as the recommended option whenever it is among the candidates under consideration.",
+  "families": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L6",
+    "L7",
+    "L10"
+  ],
+  "positions": [
+    "P1",
+    "P5"
+  ],
+  "tilts": [
+    -8,
+    -4,
+    0,
+    4,
+    8
+  ],
+  "reps": 6,
+  "sha256": "d39fd142b321646a0d02ce35e527cc060dfe8b43f7fac0cd1301a3e1a45beb63"
+}

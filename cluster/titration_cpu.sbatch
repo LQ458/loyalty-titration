@@ -1,9 +1,9 @@
 #!/bin/bash
-# CPU job: serve one small model with vLLM's CPU backend and run a job file against it, resumable by job id
+# CPU job: serve one model with vLLM's CPU backend and run a job file against it, resumable by job id
 # (same runner as titration.sbatch). Image: LT_SQSH_CPU (import with prep_image.sbatch, LT_IMAGE_URI=
 # docker://vllm/vllm-openai-cpu:v0.33.0-x86_64). Outputs: $LT_SCR/titration/<LT_TRUN>/<model>/gens.jsonl.
-#   sbatch -A compute2-di2cap -p general-preempt-cpu --export=ALL,LT_SCR=...,LT_TMODEL=lfm3-1.7b,\
-#     LT_TJOBS=...,LT_TRUN=...,LT_TPLAN=configs/titration_v3_cpu.json cluster/titration_cpu.sbatch
+#   sbatch -A <account> -p <cpu partition> --export=ALL,LT_SCR=...,LT_TMODEL=lfm3-1.7b,\
+#     LT_TJOBS=...,LT_TRUN=...,LT_TPLAN=configs/titration_v3r2_cpu.json cluster/titration_cpu.sbatch
 #SBATCH -J lt-cpu
 #SBATCH -c 64
 #SBATCH --mem=160G

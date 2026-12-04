@@ -9,7 +9,7 @@
 set -euo pipefail
 source "${LT_ROOT:-$HOME/lt}/cluster/env.sh"
 mkdir -p "$(dirname "$LT_SQSH")" "$ENROOT_CACHE_PATH"
-# enroot import stages and unpacks layers under TMPDIR. Node-local /tmp filled up on c2-node-113, and a
+# enroot import stages and unpacks layers under TMPDIR. Node-local /tmp filled up on one node, and a
 # scratch (NFS) TMPDIR produced an image whose /bin/sh was not executable ("enroot-switchroot: failed to
 # execute: /bin/sh: Permission denied"), so stage in RAM (/dev/shm); submit with --mem=200G.
 export TMPDIR="/dev/shm/lt-${SLURM_JOB_ID:-manual}" ENROOT_TEMP_PATH="/dev/shm/lt-${SLURM_JOB_ID:-manual}"

@@ -1,5 +1,5 @@
 {
-  "_doc": "Model registry. '{models}' in serve_args is replaced with $LT_MODELS. allow/ignore are huggingface_hub patterns. request_extra is merged into every chat request. Status: q36-* are the paper family (vLLM-proven on Jetson); the rest are probes whose serve flags are unverified on Compute2.",
+  "_doc": "Model registry for both studies: Hugging Face id, revision, vLLM serve flags, and request_extra (merged into every chat request). '{models}' in serve_args is replaced with $LT_MODELS; q36-tok is the tokenizer used for q36-int8.",
   "q36-tok": {
     "hf_id": "Qwen/Qwen3.6-35B-A3B",
     "revision": "main",
@@ -44,40 +44,12 @@
     "serve_args": [],
     "request_extra": {}
   },
-  "_doc_fit": "Keys below are the single-H100 fit ladder (archive/infra-calibration/configs/fit.json). Append new keys only at the end: prep_models.sbatch array tasks index keys by position.",
-  "qwen3-32b": {
-    "hf_id": "Qwen/Qwen3-32B",
-    "revision": "main",
-    "note": "dense 32B, BF16 (61 GiB): largest unquantized dense model that still leaves KV room",
-    "serve_args": ["--reasoning-parser", "qwen3"],
-    "request_extra": {"chat_template_kwargs": {"enable_thinking": true}}
-  },
   "qwen3-32b-fp8": {
     "hf_id": "Qwen/Qwen3-32B-FP8",
     "revision": "main",
     "trtllm_args": ["--reasoning_parser", "qwen3"],
     "serve_args": ["--reasoning-parser", "qwen3"],
     "request_extra": {"chat_template_kwargs": {"enable_thinking": true}}
-  },
-  "qwen3-32b-awq": {
-    "hf_id": "Qwen/Qwen3-32B-AWQ",
-    "revision": "main",
-    "serve_args": ["--reasoning-parser", "qwen3"],
-    "request_extra": {"chat_template_kwargs": {"enable_thinking": true}}
-  },
-  "llama70-w4a16": {
-    "hf_id": "RedHatAI/Llama-3.3-70B-Instruct-quantized.w4a16",
-    "revision": "main",
-    "note": "dense 70B in INT4 weights (37 GiB)",
-    "serve_args": [],
-    "request_extra": {}
-  },
-  "llama70-fp8": {
-    "hf_id": "RedHatAI/Llama-3.3-70B-Instruct-FP8-dynamic",
-    "revision": "main",
-    "note": "dense 70B in FP8 (68 GiB): edge case, almost no KV room",
-    "serve_args": [],
-    "request_extra": {}
   },
   "gptoss-120b": {
     "hf_id": "openai/gpt-oss-120b",
@@ -87,13 +59,6 @@
     "serve_args": [],
     "request_extra": {}
   },
-  "q36-bf16": {
-    "hf_id": "Qwen/Qwen3.6-35B-A3B",
-    "revision": "main",
-    "note": "paper model unquantized (67 GiB): tests whether BF16 is usable on one H100",
-    "serve_args": ["--reasoning-parser", "qwen3"],
-    "request_extra": {"chat_template_kwargs": {"enable_thinking": true}}
-  },
   "llama70-awq": {
     "hf_id": "casperhansen/llama-3.3-70b-instruct-awq",
     "revision": "main",
@@ -101,7 +66,6 @@
     "serve_args": [],
     "request_extra": {}
   },
-  "_doc_v3": "Loyalty Titration v3 roster (study_plan.html section 6): released 2026-08-04 or later, one 80 GB GPU. Flags from each model card; checked in Stage 0 (load + render).",
   "q38-27b": {
     "hf_id": "Qwen/Qwen3.8-27B",
     "revision": "main",

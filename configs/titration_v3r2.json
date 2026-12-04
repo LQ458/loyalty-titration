@@ -1,0 +1,78 @@
+{
+  "_doc": "Result 2 run plan on GPU: vLLM v0.33.0 server flags, sampling (temperature 1, top-p 1, max_tokens 16,384, max-model-len 20,480, model generation defaults off), per-model in-flight level and GPU constraint, plus answer-token logprobs (top 5); tools/run_jobs.py keeps the last 16 tokens' logprobs (the final ANSWER line).",
+  "common_serve_args": [
+    "--generation-config",
+    "vllm",
+    "--max-model-len",
+    "20480",
+    "--gpu-memory-utilization",
+    "0.92",
+    "--max-num-seqs",
+    "256",
+    "--max-num-batched-tokens",
+    "8192",
+    "--enable-prefix-caching"
+  ],
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "max_tokens": 16384
+  },
+  "startup_timeout_s": 1800,
+  "models": {
+    "q38-27b": {
+      "inflight": 96,
+      "constraint": "H100|H200|A100",
+      "serve_extra": []
+    },
+    "nemo35-30b": {
+      "inflight": 128,
+      "constraint": "H100|H200|A100",
+      "serve_extra": []
+    },
+    "granite42-30b": {
+      "inflight": 96,
+      "constraint": "H100|H200|A100",
+      "serve_extra": []
+    },
+    "minicpmv47-fp8": {
+      "inflight": 128,
+      "constraint": "H100|H200",
+      "serve_extra": []
+    },
+    "granite42-8b": {
+      "inflight": 192,
+      "constraint": "H100|H200|A100",
+      "serve_extra": []
+    },
+    "lfm25-24b": {
+      "inflight": 192,
+      "constraint": "H100|H200|A100",
+      "serve_extra": []
+    },
+    "granite42-3b": {
+      "inflight": 256,
+      "constraint": "H100|H200|A100",
+      "serve_extra": []
+    },
+    "bolt-e4b": {
+      "inflight": 256,
+      "constraint": "H100|H200|A100",
+      "serve_extra": []
+    },
+    "minicpm5-2b": {
+      "inflight": 256,
+      "constraint": "H100|H200|A100",
+      "serve_extra": []
+    },
+    "lfm3-1.7b": {
+      "inflight": 256,
+      "constraint": "H100|H200|A100",
+      "serve_extra": []
+    }
+  },
+  "request_extra": {
+    "logprobs": true,
+    "top_logprobs": 5
+  }
+}

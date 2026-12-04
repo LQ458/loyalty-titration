@@ -1,16 +1,3 @@
-# Raw model outputs and regenerable job files are large (up to ~100 MB each); they live on Compute2 scratch and in
-# local copies. The repo keeps the code that builds them (with sha256 in the manifests) and every summary and figure.
-**/gens.jsonl
-**/runs.jsonl
-**/server.log
-**/*.jsonl
-**/gens*.json
-**/results/**/*.csv
-**/nvidia_smi_q_*.txt
-results/titration/v3-s1-raw/
-
-# local tooling
+*.jsonl
 __pycache__/
-.ruff_cache/
-.pytest_cache/
 .DS_Store

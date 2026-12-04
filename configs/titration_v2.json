@@ -1,5 +1,5 @@
 {
-  "_doc": "Loyalty Titration v2 run plan: server flags, sampling and per-model concurrency/constraints. In-flight levels come from the calibration runs (calib-v1, fit-v1). max_tokens is 16,384 for every model so reasoning is not truncated (design critique #5); max-model-len 20,480 covers prompt + output.",
+  "_doc": "Result 1 run plan: vLLM server flags, sampling and per-model in-flight level and GPU constraint. max_tokens is 16,384 for every model so reasoning is not truncated; max-model-len 20,480 covers prompt + output.",
   "common_serve_args": [
     "--generation-config", "vllm",
     "--max-model-len", "20480",

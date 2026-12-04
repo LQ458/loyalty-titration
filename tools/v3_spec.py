@@ -1,5 +1,5 @@
-"""Loyalty Titration v3 design constants, shared by the plan page (tools/study_plan.py) and the job builder
-(tools/v3_build.py). Changing anything here changes both the plan and the jobs.
+"""Design constants of the ten-model studies (loyalty wording, personas, configuration lines, overlays), used by the
+job builders (tools/v3_build.py, tools/v3r3_build.py). Changing anything here changes the jobs.
 """
 from __future__ import annotations
 

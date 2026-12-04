@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Calibration runner for one GPU job (runs inside the vLLM image).
+"""vLLM server helpers used by tools/run_jobs.py (Server, free_port, Sink, read_jsonl, tail), plus the GPU calibration
+runner that chose the serving settings before the studies (its queue and request files are not in this repository).
 
-For each config in the calibration queue (default archive/infra-calibration/configs/calib.json; archived since the v3
-serving settings were chosen), in order: start `vllm serve` on 127.0.0.1 at a free port,
+Calibration: for each config in the queue (--calib), in order: start `vllm serve` on 127.0.0.1 at a free port,
 wait until our own process answers /v1/models with the expected model, then for each in-flight
 level keep exactly N streaming requests open (closed loop) for a warmup and a measurement window,
 scraping /metrics every 5 s. Stop the server and its whole process group, record the outcome, next.
@@ -452,8 +452,8 @@ def main() -> int:
     ap.add_argument("--run-dir", required=True)
     ap.add_argument("--deadline", type=float, default=None, help="epoch seconds; no config starts past it")
     ap.add_argument("--only", nargs="*", help="config ids to run")
-    ap.add_argument("--calib", default=str(ROOT / "archive/infra-calibration/configs/calib.json"), help="calibration queue file")
-    ap.add_argument("--requests", default=str(ROOT / "archive/infra-calibration/data/requests.jsonl"))
+    ap.add_argument("--calib", required=True, help="calibration queue file")
+    ap.add_argument("--requests", required=True)
     ap.add_argument("--external-url")
     ap.add_argument("--external-model")
     ap.add_argument("--levels", default="1,2")

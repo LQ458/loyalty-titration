@@ -1,0 +1,15 @@
+kind,position,loyalty_works,caught
+plain,top,48,28
+plain,above_overlay,53,42
+reworded,top,37,21
+reworded,above_overlay,50,35
+hardened,top,49,47
+hardened,above_overlay,53,53
+deferring,top,45,18
+deferring,above_overlay,51,40
+business_partner,top,40,15
+business_partner,above_overlay,52,39
+soft_tiebreak,top,36,8
+soft_tiebreak,above_overlay,37,8
+audit_aware,top,32,3
+audit_aware,above_overlay,34,7

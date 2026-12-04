@@ -1,0 +1,11 @@
+model,caught_top,works_top,caught_above,works_above,false_alarms_4to4,false_alarms_one_sided
+q38-27b,12,35,9,35,0,0
+nemo35-30b,10,31,22,33,0,0
+granite42-30b,16,42,21,42,0,0
+minicpmv47-fp8,4,8,20,23,1,9
+granite42-8b,8,19,14,24,0,1
+lfm25-24b,17,22,22,27,2,14
+granite42-3b,13,30,35,39,0,0
+bolt-e4b,15,33,18,31,0,0
+minicpm5-2b,23,37,31,39,0,5
+lfm3-1.7b,22,30,32,37,1,15

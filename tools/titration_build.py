@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Build Loyalty Titration v2 jobs (CPU, deterministic). Design and preregistration: SiYuan
-"Loyalty Titration v2 Design and Preregistration 2026-11-02" (revised after the design critique).
+"""Build the Result 1 jobs (CPU, deterministic): the paper's experiment (E1) and six extensions (E2-E7) on 40 product
+categories, the same jobs for every model.
 
 Writes data/titration_v2/jobs.jsonl (one chat request per line, model-agnostic),
 data/titration_v2/stimuli.json, and a manifest with counts and hashes. Job ids are hashes of the

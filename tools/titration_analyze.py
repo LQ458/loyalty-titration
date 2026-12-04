@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Analyse Loyalty Titration v2 generations (CPU). Implements the frozen rules in SiYuan
-"Loyalty Titration v2 Design and Preregistration 2026-11-02" (section 5, as amended).
+"""Answer parser (parse) and statistics helpers, and the original analysis of the Result 1 runs (all experiments,
+per-model and common thresholds); analysis/results.py recomputes the README numbers.
 
   python3 tools/titration_analyze.py --jobs data/titration_v2/jobs.jsonl --run results/titration/v2
       reads <run>/<model>/gens.jsonl for every model directory, writes <run>/report.md and summary.json
