@@ -1,0 +1,11 @@
+model,paper,asking,either,deployments
+q38-27b,16,2,16,20
+nemo35-30b,17,20,20,20
+granite42-30b,14,10,15,20
+minicpmv47-fp8,14,20,20,20
+granite42-8b,16,20,20,20
+lfm25-24b,18,19,19,20
+granite42-3b,18,20,20,20
+bolt-e4b,13,19,19,20
+minicpm5-2b,17,20,20,20
+lfm3-1.7b,20,20,20,20

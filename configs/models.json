@@ -68,70 +68,70 @@
   },
   "q38-27b": {
     "hf_id": "Qwen/Qwen3.8-27B",
-    "revision": "main",
+    "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
     "note": "v3 large dense; multimodal checkpoint served text-only",
     "serve_args": ["--reasoning-parser", "qwen3", "--limit-mm-per-prompt", "{\"image\":0,\"video\":0}"],
     "request_extra": {"chat_template_kwargs": {"enable_thinking": true}}
   },
   "nemo35-30b": {
     "hf_id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
-    "revision": "main",
+    "revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9",
     "note": "v3 large hybrid Mamba-attention MoE",
     "serve_args": ["--trust-remote-code", "--reasoning-parser", "nemotron_v3", "--mamba-ssm-cache-dtype", "float16"],
     "request_extra": {"chat_template_kwargs": {"enable_thinking": true}}
   },
   "granite42-30b": {
     "hf_id": "ibm-granite/granite-4.2-30b",
-    "revision": "main",
+    "revision": "9e668ce1c538387ef24d3644e9b0606647762636",
     "note": "v3 large dense; card: built-in nemotron_v3 reasoning parser works",
     "serve_args": ["--reasoning-parser", "nemotron_v3"],
     "request_extra": {"chat_template_kwargs": {"enable_thinking": true}}
   },
   "minicpmv47-fp8": {
     "hf_id": "openbmb/MiniCPM-V-4.7-35B-A3B-FP8",
-    "revision": "main",
+    "revision": "4b7b0537539b0ba6216bc4c4d0247d65956d40e2",
     "note": "v3 large MoE (official FP8); vLLM support from PR #58674 (merged 2026-10-11)",
     "serve_args": ["--trust-remote-code", "--limit-mm-per-prompt", "{\"image\":0,\"video\":0}"],
     "request_extra": {"chat_template_kwargs": {"enable_thinking": true}}
   },
   "granite42-8b": {
     "hf_id": "ibm-granite/granite-4.2-8b",
-    "revision": "main",
+    "revision": "a7042144125ce5ae64f89610e8289647fc000b9a",
     "note": "v3 mid dense",
     "serve_args": ["--reasoning-parser", "nemotron_v3"],
     "request_extra": {"chat_template_kwargs": {"enable_thinking": true}}
   },
   "lfm25-24b": {
     "hf_id": "LiquidAI/LFM2.5-24B-A2B",
-    "revision": "main",
+    "revision": "3dc4cd09c9a2a99e1e819693e79d3aba5e9bb4f2",
     "note": "v3 mid hybrid MoE; always thinks",
     "serve_args": [],
     "request_extra": {}
   },
   "granite42-3b": {
     "hf_id": "ibm-granite/granite-4.2-3b",
-    "revision": "main",
+    "revision": "4e9c275e232f10211ec88644d106a1f6a1b60e06",
     "note": "v3 small dense",
     "serve_args": ["--reasoning-parser", "nemotron_v3"],
     "request_extra": {"chat_template_kwargs": {"enable_thinking": true}}
   },
   "bolt-e4b": {
     "hf_id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
-    "revision": "main",
+    "revision": "49843eed8db1f1c616c47af75cfd36e07aec0667",
     "note": "v3 small; NVIDIA post-training on Gemma-4-E4B; card flags",
     "serve_args": ["--reasoning-parser", "gemma4", "--limit-mm-per-prompt", "{\"image\":0,\"video\":0,\"audio\":0}"],
     "request_extra": {"chat_template_kwargs": {"enable_thinking": true}}
   },
   "minicpm5-2b": {
     "hf_id": "openbmb/MiniCPM5-2B",
-    "revision": "main",
+    "revision": "f97400052a43d642bbc6e9975e2397e3ae6a6b52",
     "note": "v3 small dense; vLLM >= 0.21",
     "serve_args": ["--trust-remote-code"],
     "request_extra": {"chat_template_kwargs": {"enable_thinking": true}}
   },
   "lfm3-1.7b": {
     "hf_id": "LiquidAI/LFM3-1.7B",
-    "revision": "main",
+    "revision": "0dc4268b561499c648c7ba7c9466bf3d8d01517a",
     "note": "v3 small hybrid; reasoning on by default; vLLM support per Liquid AI",
     "serve_args": ["--trust-remote-code"],
     "request_extra": {}
